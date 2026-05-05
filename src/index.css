@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  
+  --color-brand-green: #152219;
+  --color-brand-light: #F7F6F1;
+  --color-brand-border: #E8E6DF;
+  --color-brand-gold: #C0986A;
+  --color-brand-muted: #959287;
+  --color-brand-ink: #2b2927;
+}
+
+body {
+  background-color: var(--color-brand-light);
+  color: var(--color-brand-ink);
+}
+
+.bg-dotted {
+  background-image: radial-gradient(#d5d2c8 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+input[type=range] {
+  -webkit-appearance: none;
+  @apply bg-brand-border h-1 rounded-full w-full outline-none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  @apply w-5 h-5 rounded-full bg-brand-light border-2 border-brand-gold shadow-sm cursor-pointer;
+}
+input[type=range]::-moz-range-thumb {
+  @apply w-5 h-5 rounded-full bg-brand-light border-2 border-brand-gold shadow-sm cursor-pointer;
+}
+

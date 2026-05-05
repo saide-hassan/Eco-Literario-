@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "SavedText": {
+      "title": "Saved Text",
+      "description": "A generated literary text saved by the user.",
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "The generated text content."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the text."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the text."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date the text was initially generated/saved. (Should ideally be timestamp but keeping old format for simplicity if needed, or change to a timestamp)."
+        },
+        "createdAt": {
+          "type": "object",
+          "description": "Firestore Server Timestamp."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who owns this saved text."
+        }
+      },
+      "required": ["content", "category", "type", "date", "createdAt", "userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/savedTexts/{textId}": {
+      "schema": {
+        "$ref": "#/entities/SavedText"
+      },
+      "description": "Collection of literary texts saved by the user."
+    }
+  }
+}

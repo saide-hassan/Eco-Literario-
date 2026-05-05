@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Phase 3: Primitive Definition
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    
+    function isValidSavedText(data) {
+      return data.keys().hasAll(['content', 'category', 'type', 'date', 'createdAt', 'userId']) 
+        && data.keys().size() == 6
+        && data.content is string && data.content.size() > 0 && data.content.size() <= 100000
+        && data.category is string && data.category.size() <= 100
+        && data.type is string && data.type.size() <= 100
+        && data.date is string && data.date.size() <= 100
+        && data.userId == request.auth.uid;
+    }
+
+    // users/{userId}/savedTexts/{textId}
+    match /users/{userId}/savedTexts/{textId} {
+      // 8. Secure List Queries (The "Query Enforcer")
+      allow read: if isSignedIn() && request.auth.uid == userId && isValidId(userId);
+      
+      // Create Action
+      allow create: if isSignedIn() 
+                    && request.auth.uid == userId
+                    && isValidId(userId)
+                    && isValidId(textId)
+                    && isValidSavedText(incoming())
+                    && incoming().createdAt == request.time;
+      
+      allow update: if false; // No updates permitted for now
+                    
+      // Delete Action
+      allow delete: if isSignedIn() 
+                    && request.auth.uid == userId
+                    && existing().userId == request.auth.uid;
+    }
+  }
+}
